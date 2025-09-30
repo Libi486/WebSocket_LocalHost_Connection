@@ -1,0 +1,35 @@
+<!-- client.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WebSocket Client</title>
+</head>
+<body>
+  <h1>WebSocket Test</h1>
+  <input type="text" id="messageInput" placeholder="Type a message" />
+  <button onclick="sendMessage()">Send</button>
+  <div id="output"></div>
+
+  <script>
+    const socket = new WebSocket('ws://localhost:8080');
+
+    socket.onopen = () => {
+      document.getElementById('output').innerText += 'Connected to server\n';
+    };
+
+    socket.onmessage = event => {
+      document.getElementById('output').innerText += `Server: ${event.data}\n`;
+    };
+
+    socket.onclose = () => {
+      document.getElementById('output').innerText += 'Disconnected from server\n';
+    };
+
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      socket.send(input.value);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
